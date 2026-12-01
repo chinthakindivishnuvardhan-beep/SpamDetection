@@ -4,5 +4,4 @@ matplotlib
 seaborn
 scikit-learn
 TF-IDF
-Jupyter Notebook
 Joblib
