@@ -1,10 +1,16 @@
 # SMS Spam Detection Using Machine Learning
 
-## About
+## Live Application
 
-This project focuses on classifying SMS messages as **Spam** or **Ham (Not Spam)** using Machine Learning.
+**Try the application:** [SMS Spam Detection – Live Demo](https://spamdetection-6tjamulgtbjkt9zcvjx673.streamlit.app/)
 
-The goal was to explore how text data can be processed and used to train machine learning models for spam detection.
+This application classifies SMS messages as **Spam** or **Ham (Not Spam)** using a trained Machine Learning model.
+
+## About the Project
+
+This project focuses on building a machine learning system that identifies spam messages from SMS text.
+
+The project includes data cleaning, exploratory data analysis, text preprocessing, feature extraction, model training, hyperparameter tuning, evaluation, and deployment using Streamlit.
 
 ## Dataset
 
@@ -23,21 +29,22 @@ The goal was to explore how text data can be processed and used to train machine
 - Matplotlib
 - Scikit-learn
 - TF-IDF
-- Jupyter Notebook
 - Joblib
+- Streamlit
+- Jupyter Notebook
 
-## Workflow
-
-The following steps were performed during the project:
+## Project Workflow
 
 1. **Data Cleaning:** Checked for missing values and removed duplicate messages.
-2. **Exploratory Data Analysis:** Explored the distribution of spam and ham messages, message lengths, and common text patterns.
-3. **Data Preparation:** Separated features and target labels and split the dataset into training and testing sets (80:20).
-4. **Text Vectorization:** Used TF-IDF (Term Frequency-Inverse Document Frequency) to convert text messages into numerical features.
-5. **Model Training:** Trained and evaluated three machine learning algorithms.
-6. **Hyperparameter Tuning:** Used GridSearchCV to find suitable parameters for the Linear SVM model.
-7. **Model Evaluation:** Compared models using accuracy, precision, recall, F1-score, and confusion matrices.
-8. **Testing:** Tested the trained model with custom SMS messages.
+2. **Exploratory Data Analysis:** Examined class distribution, message lengths, and common text patterns.
+3. **Data Preparation:** Separated features and target labels and performed an 80:20 train-test split.
+4. **Text Vectorization:** Applied TF-IDF to convert text messages into numerical features.
+5. **Model Training:** Trained and evaluated three classification algorithms.
+6. **Hyperparameter Tuning:** Used GridSearchCV to tune the Linear SVM model.
+7. **Model Evaluation:** Evaluated models using accuracy, precision, recall, F1-score, and confusion matrix.
+8. **Model Saving:** Saved the tuned model pipeline using Joblib.
+9. **Application Development:** Built an interactive web application using Streamlit.
+10. **Deployment:** Deployed the application using Streamlit Community Cloud.
 
 ## Models Implemented
 
@@ -49,16 +56,69 @@ The following steps were performed during the project:
 
 The tuned Linear SVM achieved the best overall performance among the evaluated models.
 
-| Metric | Score |
-|---|---:|
-| Accuracy | 98.16% |
+| Metric    |  Score |
+| --------- | -----: |
+| Accuracy  | 98.16% |
 | Precision | 95.16% |
-| Recall | 90.08% |
-| F1-Score | 92.55% |
+| Recall    | 90.08% |
+| F1-Score  | 92.55% |
 
-**Best Parameters:**
+**Best Hyperparameters:**
+
 - `C = 1`
 - `class_weight = balanced`
+
+## Web Application
+
+The application allows users to:
+
+- Enter or paste an SMS message.
+- Classify the message as Spam or Ham.
+- View the prediction result through an interactive interface.
+
+**Technologies:** Python, Streamlit, Scikit-learn, Joblib.
+
+## Project Structure
+
+```text
+SpamDetection/
+│
+├── app.py
+├── spam_detection_model.pkl
+├── requirements.txt
+├── README.md
+├── SMSSpamCollection
+├── spam_detection_modelling.ipynb
+└── .gitignore
+```
+
+## How to Run Locally
+
+### 1. Clone the repository
+
+```bash
+git clone https://github.com/chinthakindivishnuvardhan-beep/SpamDetection.git
+```
+
+### 2. Navigate to the project folder
+
+```bash
+cd SpamDetection
+```
+
+### 3. Install dependencies
+
+```bash
+python -m pip install -r requirements.txt
+```
+
+### 4. Run the Streamlit application
+
+```bash
+python -m streamlit run app.py
+```
+
+The application will open in your browser.
 
 ## Model Saving
 
@@ -70,47 +130,20 @@ import joblib
 joblib.dump(best_svm_pipeline, "spam_detection_model.pkl")
 ```
 
-## How to Run
-
-1. Clone this repository:
-
-```bash
-git clone <your-repository-url>
-```
-
-2. Navigate to the project folder:
-
-```bash
-cd SMS-Spam-Detection
-```
-
-3. Install the required libraries:
-
-```bash
-pip install pandas numpy matplotlib scikit-learn joblib jupyter
-```
-
-4. Open the Jupyter Notebook:
-
-```bash
-jupyter notebook
-```
-
-5. Run the notebook cells in order to explore the data, train the models, and evaluate their performance.
-
 ## Key Learnings
 
-Through this work, I gained practical experience in:
+Through this project, I gained practical experience in:
 
 - Cleaning and exploring real-world text data.
-- Converting text into numerical features using TF-IDF.
-- Training and comparing classification models.
-- Understanding precision, recall, and F1-score.
-- Performing hyperparameter tuning using GridSearchCV.
-- Saving and reusing a trained machine learning pipeline.
+- Text preprocessing and TF-IDF feature extraction.
+- Training and comparing machine learning classification models.
+- Evaluating models using different performance metrics.
+- Hyperparameter tuning using GridSearchCV.
+- Building an interactive application using Streamlit.
+- Deploying a machine learning application online.
 
 ## Conclusion
 
-This was a useful hands-on learning experience that helped me understand the basic workflow of a text classification problem using Machine Learning. It also improved my understanding of model training, evaluation, and tuning.
+This project provided hands-on experience with the complete machine learning workflow, from data preprocessing and model development to building and deploying an interactive application.
 
-
+It strengthened my understanding of text classification, model evaluation, and practical machine learning deployment.
